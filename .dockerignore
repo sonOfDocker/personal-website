@@ -1,0 +1,17 @@
+# Dockerfile copies the build context into the public Nginx directory.
+**
+!index.html
+!styles.css
+!favicon.ico
+!es/
+es/**
+!es/index.html
+!resume.html
+!resume.css
+!images/
+images/**
+!images/*.jpg
+!images/*.JPG
+!images/*.jpeg
+!images/*.png
+!images/*.svg
