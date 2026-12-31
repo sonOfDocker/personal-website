@@ -1,9 +1,9 @@
 # Abraham Leal’s personal website
 
 This bilingual profile is evolving into Abraham Leal’s portfolio as a
-**Senior Full-Stack Software Engineer**. Planned work includes a modern frontend,
-projects exploring cloud-native development, AI-enhanced software engineering
-and applied AI, and a technical blog about AI and software development.
+**Senior Full-Stack Software Engineer** focused on cloud-native development,
+AI-enhanced software engineering and applied AI. The first major planned addition
+is a technical blog, followed by a modern frontend and project case studies.
 
 | Path | Purpose |
 | --- | --- |
@@ -13,6 +13,12 @@ and applied AI, and a technical blog about AI and software development.
 | `resume.html`, `resume.css` | English résumé accessible by direct URL |
 | [amplify.yml](amplify.yml) | Files Amplify publishes when building a revision containing this file |
 | `Dockerfile`, `.dockerignore` | Local Nginx preview and Docker build context |
+| [docs/](docs/project-overview.md) | Project overview, roadmap and decision records, kept off the website |
+
+## Branches
+
+Create feature branches from `develop` and open pull requests back into it.
+Release by opening a pull request from `develop` to `master`.
 
 ## Production hosting
 
@@ -30,7 +36,8 @@ which could publish documentation on branches without the allowlist.
 
 1. In Amplify under **Hosting → Previews**, check whether pull request previews
    are enabled for the target branch `master`. Enabling them requires separate
-   authorization. [AWS preview setup](https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html)
+   authorization. For a public repository, AWS allows previews only when the app
+   needs no IAM service role. [AWS preview setup](https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html)
 2. Once authorized, open a pull request targeting `master` with the root
    `amplify.yml` included. Open the Amplify preview URL from the pull request.
 3. Check `/`, `/es/`, `/resume.html` and their assets on the preview. Confirm
