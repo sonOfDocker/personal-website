@@ -136,9 +136,7 @@ artifacts for public use.
 
 ## Decision records
 
-Both records are proposals awaiting the site owner’s decision.
-
-| Record | Recommendation |
-| --- | --- |
-| [Repository ownership and visibility](ADRs/0001-repository-ownership.md) | Keep the repository public under `sonOfDocker` and make it independent of the fork network. |
-| [AWS hosting](ADRs/0002-aws-hosting.md) | Stay on the current Amplify Hosting app and reconsider when a listed trigger occurs. |
+| Record | Status | Decision or recommendation |
+| --- | --- | --- |
+| [Repository ownership and visibility](ADRs/0001-repository-ownership.md) | Accepted, completed 2026-12-31 | Keep the repository public under `sonOfDocker`, independent of the fork network. |
+| [AWS hosting](ADRs/0002-aws-hosting.md) | Proposed | Stay on the current Amplify Hosting app and reconsider when a listed trigger occurs. |
