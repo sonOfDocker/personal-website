@@ -11,9 +11,14 @@ and the [project overview](docs/project-overview.md) before proposing changes.
   what shipped, what was experimental and what is planned.
 - Propose changes in small, reviewable steps. Explain any new dependency in
   terms of a concrete requirement. Update documentation when behavior changes.
-- For portfolio copy, lead with Senior Full-Stack Software Engineer. Present
-  platform engineering, developer enablement, automation and DevOps as supporting
-  capabilities.
+- For portfolio copy, lead with Senior Full-Stack Software Engineer and emphasize
+  cloud-native development, AI-enhanced software engineering and applied AI.
+  Present platform engineering, enablement and DevOps as supporting capabilities.
+- Keep completed certifications separate from those in progress, and demonstrated
+  skills separate from learning goals. Never infer a qualification.
+- Prioritize the technical blog over case studies. Follow its
+  [publication rules](docs/project-overview.md#publication-rules).
+- Treat records in `docs/ADRs/` as proposals until marked accepted.
 
 ## Production boundary
 
