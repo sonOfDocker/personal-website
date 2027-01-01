@@ -140,3 +140,4 @@ artifacts for public use.
 | --- | --- | --- |
 | [Repository ownership and visibility](ADRs/0001-repository-ownership.md) | Accepted, completed 2026-12-31 | Keep the repository public under `sonOfDocker`, independent of the fork network. |
 | [AWS hosting](ADRs/0002-aws-hosting.md) | Proposed | Stay on the current Amplify Hosting app and reconsider when a listed trigger occurs. |
+| [Blog publishing tools](ADRs/0003-blog-publishing.md) | Accepted, not yet implemented | Build static pages with Astro, pending a build trial. English first. |
