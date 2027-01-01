@@ -1,0 +1,47 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { blogPath, formatDate, getPosts, langParam, ui, type Lang } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => {
+    const translation = posts.find((p) => p.slug === post.slug && p.data.lang !== post.data.lang);
+    return {
+      params: { lang: langParam(post.data.lang), slug: post.slug },
+      props: {
+        post,
+        alternate: translation && blogPath(translation.data.lang, translation.slug),
+      },
+    };
+  });
+}
+
+const { post, alternate } = Astro.props;
+const { title, description, pubDate, updatedDate, topics } = post.data;
+const lang = post.data.lang as Lang;
+const { Content } = await render(post);
+const day = (date: Date) => date.toISOString().slice(0, 10);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: day(pubDate),
+  dateModified: day(updatedDate ?? pubDate),
+  inLanguage: lang,
+  keywords: topics.join(', '),
+  author: { '@type': 'Person', name: 'Abraham Leal', url: new URL('/', Astro.site).href },
+  mainEntityOfPage: new URL(blogPath(lang, post.slug), Astro.site).href,
+};
+---
+<Base lang={lang} title={`${title} | Abraham Leal`} description={description} alternate={alternate} jsonLd={jsonLd}>
+  <article>
+    <h1>{title}</h1>
+    <p>
+      <time datetime={day(pubDate)}>{formatDate(pubDate, lang)}</time>
+      {updatedDate && <span> · {ui[lang].updated} <time datetime={day(updatedDate)}>{formatDate(updatedDate, lang)}</time></span>}
+    </p>
+    <Content />
+  </article>
+</Base>

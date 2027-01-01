@@ -1,22 +1,18 @@
 version: 1
 frontend:
   phases:
+    preBuild:
+      commands:
+        - nvm install 22
+        - nvm use 22
+        - export ASTRO_TELEMETRY_DISABLED=1
+        - npm ci
     build:
-      commands: []
+      commands:
+        - npm run build
   artifacts:
-    baseDirectory: /
+    baseDirectory: dist
     files:
-      - index.html
-      - es/index.html
-      - styles.css
-      - favicon.ico
-      - resume.html
-      - resume.css
-      - images/me.jpeg
-      - images/PeachTree.JPG
-      - images/AbeProfilePicSmall.jpg
-      - images/github.svg
-      - images/linkedin.svg
-      - images/twitter.svg
+      - '**/*'
   cache:
     paths: []

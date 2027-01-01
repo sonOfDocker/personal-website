@@ -1,17 +1,33 @@
 # Repository ownership and visibility
 
-- **Status:** Proposed. No repository setting has changed.
+- **Status:** Accepted and completed on 2026-12-31
 - **Researched:** 2026-12-30
+
+## Outcome
+
+The repository left its fork network and is now independent and public under
+`sonOfDocker`. Checks after the change found the following.
+
+- The name, branches, default branch and all existing pull requests remained.
+  GitHub’s documentation says pull requests are not retained, so do not rely on
+  this for another repository.
+- A release to `master` deployed to production about two minutes after merging.
+- The AWS push webhook also remained, but its recorded deliveries fail with HTTP
+  400, including ones from before the change. Releases still deploy, so Amplify
+  appears to use another connection. Confirm this in the Amplify console before
+  removing the webhook.
+
+The sections below record the analysis as it stood before the change.
 
 ## Context
 
-`sonOfDocker/personal-website` is a public fork of a repository on the owner’s
-legacy GitHub account. `sonOfDocker` already owns the fork, so the open questions
-are its link to the parent and its visibility.
+`sonOfDocker/personal-website` was a public fork of a repository on the owner’s
+legacy GitHub account. `sonOfDocker` already owned the fork, so the open questions
+were its link to the parent and its visibility.
 
 On the research date, the fork had no child forks, five merged pull requests, no
 issues and no license. GitHub reported its size as about 8 MB. An active push
-webhook points to an AWS endpoint, consistent with the Amplify connection.
+webhook pointed to an AWS endpoint and was assumed to be the Amplify connection.
 
 ## What GitHub’s rules mean here
 
@@ -45,7 +61,7 @@ webhook points to an AWS endpoint, consistent with the Amplify connection.
 
 AWS documents the preview rule in its [preview guide][previews].
 
-## Recommendation
+## Decision
 
 Make the repository **independent and public under `sonOfDocker`**, using **Leave
 fork network** and keeping its name. The source supports a portfolio about
@@ -69,9 +85,8 @@ GitHub’s documentation does not say whether webhooks survive leaving a network
 The Amplify CLI accepts a new repository for an existing app, but AWS’s pages do
 not describe the effect on its webhook or branches. [update-app][update-app]
 
-## Decisions needed
+## Still open
 
-- Approve independence, and choose public or private.
 - Choose licensing. One option is an open-source license for code with all rights
   reserved for articles, photos and résumé content.
 - Decide what happens to the legacy parent repository. It can stay as it is.

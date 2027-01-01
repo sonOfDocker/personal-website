@@ -7,13 +7,21 @@ is a technical blog, followed by a modern frontend and project case studies.
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | English homepage at `/` |
-| `es/index.html` | Spanish homepage at `/es/` |
-| `styles.css`, `images/`, `favicon.ico` | Shared styles and assets |
-| `resume.html`, `resume.css` | English résumé accessible by direct URL |
-| [amplify.yml](amplify.yml) | Files Amplify publishes when building a revision containing this file |
-| `Dockerfile`, `.dockerignore` | Local Nginx preview and Docker build context |
+| `public/index.html` | English homepage at `/` |
+| `public/es/index.html` | Spanish homepage at `/es/` |
+| `public/` | Files published unchanged: homepages, résumé, styles and images |
+| `src/content/blog/<lang>/` | One Markdown file per article and language |
+| `src/pages/`, `src/layouts/` | Blog indexes, articles and RSS feeds, built by Astro |
+| [amplify.yml](amplify.yml) | Amplify build steps. It publishes only `dist/` |
+| `Dockerfile`, `.dockerignore` | Local Nginx preview of the built site |
 | [docs/](docs/project-overview.md) | Project overview, roadmap and decision records, kept off the website |
+
+## Writing an article
+
+Add `src/content/blog/en/<slug>.md`, with a translation of the same name under
+`es/`. Each needs `title`, `description`, `pubDate`, `lang` and `topics`.
+Set `draft: true` to leave it out of the published site. A draft is still public
+on GitHub, so keep uncleared writing outside this repository.
 
 ## Branches
 
@@ -27,10 +35,11 @@ Hosting is connected to this GitHub repository. This applies to documentation
 changes too. Obtain explicit release approval before updating `master`.
 
 Amplify automatically uses the root `amplify.yml` for a branch that contains it.
-The file overrides the console build specification for that branch. Add each
-new public page and asset to `frontend.artifacts.files` with exact filename case.
-The console settings shared during review select `**/*` from the repository root,
-which could publish documentation on branches without the allowlist.
+The file overrides the console build specification for that branch. It builds
+with Node.js 22 and publishes `dist/`, which holds the contents of `public/` and
+the generated blog pages. The console settings shared during review select
+`**/*` from the repository root, which could publish documentation on branches
+without this file.
 
 ## Review before merging
 
@@ -40,7 +49,7 @@ which could publish documentation on branches without the allowlist.
    needs no IAM service role. [AWS preview setup](https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html)
 2. Once authorized, open a pull request targeting `master` with the root
    `amplify.yml` included. Open the Amplify preview URL from the pull request.
-3. Check `/`, `/es/`, `/resume.html` and their assets on the preview. Confirm
+3. Check `/`, `/es/`, `/resume.html`, `/blog/`, the feed and assets on the preview. Confirm
    that `/README.md`, `/AGENTS.md`, `/docs/project-overview.md`, `/amplify.yml`
    and `/Dockerfile` return 404. Inspect the response body if a rewrite returns
    a fallback page. Compare the preview artifact with the approved file list.
@@ -48,15 +57,16 @@ which could publish documentation on branches without the allowlist.
 
 ## Local preview
 
-The static HTML and CSS need no compilation. For local preview, Docker copies
-the files selected by `.dockerignore` into Nginx’s web root. This filter has
-no effect on Amplify’s artifact selection. With Docker running, run these
-commands from the repository root.
+Node.js 22.23.4 or later is required. `npm ci` installs the dependencies and
+`npm run dev` serves the site with drafts shown. To check the built site in
+Nginx, start Docker and run these commands from the repository root.
 
 ```sh
 docker build -t personal-website:local .
 docker run --rm -p 127.0.0.1:8080:80 personal-website:local
 ```
+
+Add `--build-arg SHOW_DRAFTS=true` to the build to include drafts.
 
 Open [English](http://127.0.0.1:8080/) and [Spanish](http://127.0.0.1:8080/es/).
 Switch languages both ways, check keyboard navigation and compare narrow and

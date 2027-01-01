@@ -1,17 +1,7 @@
-# Dockerfile copies the build context into the public Nginx directory.
+# Only what the site build needs.
 **
-!index.html
-!styles.css
-!favicon.ico
-!es/
-es/**
-!es/index.html
-!resume.html
-!resume.css
-!images/
-images/**
-!images/*.jpg
-!images/*.JPG
-!images/*.jpeg
-!images/*.png
-!images/*.svg
+!package.json
+!package-lock.json
+!astro.config.mjs
+!public/
+!src/
