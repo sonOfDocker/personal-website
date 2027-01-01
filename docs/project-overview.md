@@ -25,8 +25,10 @@ Both pages are hand-authored HTML with shared CSS, local images and Google
 Fonts. The Spanish “Inicio” link opens the English homepage. Both pages comment
 out the résumé links, but the English page is public at `/resume.html`.
 
-The repository has no JavaScript, application server, database, build step,
-automated tests or blog. The site has no `robots.txt` or `sitemap.xml`.
+Astro builds the blog pages and copies `public/` unchanged. No JavaScript is
+sent to visitors. There is no application server, database, automated test suite
+or released article; the first one is on its feature branch. Both homepages link to `/blog/`, the only blog index
+until a Spanish article exists.
 Maintaining two HTML files makes translation drift possible.
 
 ## Technical blog
@@ -96,9 +98,9 @@ study plan or an article is not evidence of a credential or delivered work.
 
 Amplify Hosting connects to this GitHub repository, and a push or merge to
 `master` triggers a production deployment. The root [amplify.yml](../amplify.yml)
-runs no build commands and lists each published file. It overrides the console
-build specification, whose `**/*` selection would apply again if the file were
-removed. [AWS build settings](https://docs.aws.amazon.com/amplify/hosting/userguide/build-settings.html)
+builds the site and publishes only `dist/`. It overrides the console build
+specification, whose `**/*` selection from the repository root would apply again
+if the file were removed. [AWS build settings](https://docs.aws.amazon.com/amplify/hosting/userguide/build-settings.html)
 
 On 2026-12-30, requests to the live site confirmed the following.
 
@@ -113,10 +115,8 @@ settings have not been inspected. Follow the
 
 ## Local Docker preview
 
-The Dockerfile copies the build context into Nginx’s web root and serves it on
-port 80. `.dockerignore` limits that copy to the existing pages, styles, favicon
-and image formats. It has no effect on Amplify, so review both lists when adding
-a route or asset type.
+The Dockerfile builds the site with Node.js and copies `dist/` into Nginx on
+port 80. It does not run the Amplify build, so verify both.
 
 ## Proposed roadmap
 
@@ -140,3 +140,4 @@ artifacts for public use.
 | --- | --- | --- |
 | [Repository ownership and visibility](ADRs/0001-repository-ownership.md) | Accepted, completed 2026-12-31 | Keep the repository public under `sonOfDocker`, independent of the fork network. |
 | [AWS hosting](ADRs/0002-aws-hosting.md) | Proposed | Stay on the current Amplify Hosting app and reconsider when a listed trigger occurs. |
+| [Blog publishing tools](ADRs/0003-blog-publishing.md) | Accepted, in trial | Build static pages with Astro. English first. Amplify build not yet verified. |

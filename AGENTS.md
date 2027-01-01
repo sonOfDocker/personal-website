@@ -49,7 +49,7 @@ and the [project overview](docs/project-overview.md) before proposing changes.
 - Follow the [preview checks](README.md#local-preview) for site changes.
   Report checks run, failures and anything unverified.
 - Review new public files against both the Amplify artifact selection and the
-  local Docker preview. Verify each independently. `.dockerignore` controls
-  the Docker build context only.
+  local Docker preview. Everything in `public/` is published. Check the
+  `dist/` output of a build. `.dockerignore` controls the Docker build context only.
 - For documentation edits, check links and commands against the current tree.
   Keep proposed work clearly marked in the roadmap.

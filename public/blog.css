@@ -1,0 +1,21 @@
+.blog {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 80px 20px 40px;
+  text-align: left;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.blog a {
+  color: #0062a8;
+  text-decoration: underline;
+}
+.blog pre {
+  padding: 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+.blog img {
+  max-width: 100%;
+  height: auto;
+}
