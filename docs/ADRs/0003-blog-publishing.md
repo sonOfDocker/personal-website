@@ -1,7 +1,7 @@
 # Blog publishing tools
 
-- **Status:** Accepted on 2027-01-01, not yet implemented. No dependency, build
-  step or AWS setting has changed.
+- **Status:** Accepted on 2027-01-01. Implemented on a branch and not released.
+  The Amplify build is unverified, and no AWS setting has changed.
 - **Researched:** 2027-01-01. Versions change quickly, so recheck them before
   implementation.
 
@@ -88,6 +88,13 @@ Run this on a branch with a synthetic article. Nothing reaches `master`.
 3. Build an article in both languages, both feeds and the sitemap.
 4. Confirm that the output holds no repository documentation or drafts.
 5. Check the build in the local Docker preview.
+
+### Results on 2027-01-01
+
+Steps 2 to 5 passed locally with Node.js 26.15.1 and in Docker with Node.js 22.
+Step 1 is still open. `npm audit` reported five advisories in packages Astro
+uses at build time to process SVG files (`svgo` and its dependencies), with no
+upgrade that fixes them. The site processes only its own files.
 
 An Amplify preview needs the console settings checked first, as described in the
 [release checks](../../README.md#review-before-merging).

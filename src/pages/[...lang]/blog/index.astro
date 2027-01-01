@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { blogPath, feedPath, formatDate, getPosts, langParam, languages, ui, type Lang } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const langs = await languages(posts);
+  return langs.map((lang) => ({
+    params: { lang: langParam(lang) },
+    props: {
+      lang,
+      posts: posts.filter((post) => post.data.lang === lang),
+      alternate: langs.length > 1 ? blogPath(lang === 'en' ? 'es' : 'en') : undefined,
+    },
+  }));
+}
+
+const { lang, posts, alternate } = Astro.props;
+const t = ui[lang as Lang];
+---
+<Base lang={lang} title={`Abraham Leal | ${t.blog}`} description={t.description} alternate={alternate}>
+  <h1>{t.blog}</h1>
+  <p><a href={feedPath(lang)}>{t.feed}</a></p>
+  {posts.length === 0 && <p>{t.empty}</p>}
+  {posts.map((post) => (
+    <article>
+      <h2><a href={blogPath(lang, post.slug)}>{post.data.title}</a></h2>
+      <p><time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{formatDate(post.data.pubDate, lang)}</time></p>
+      <p>{post.data.description}</p>
+    </article>
+  ))}
+</Base>
